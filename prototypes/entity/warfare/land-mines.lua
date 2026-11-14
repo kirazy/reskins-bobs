@@ -4,7 +4,10 @@
 -- See LICENSE in the project directory for license information.
 
 local _framework = { tiers = require("__reskins-framework__.api.tiers") }
-local _sprite_utils = { icons = require("__reskins-sprite-utils__.icons") }
+local _sprite_utils = {
+	defines = require("__reskins-sprite-utils__.defines"),
+	icons = require("__reskins-sprite-utils__.icons"),
+}
 
 local Applicators = require("__reskins-assets-api__.api.applicators")
 local Mine = require("__reskins-assets-api__.assets.base.entities.mine")
@@ -14,9 +17,18 @@ if not mods["bobwarfare"] then
 end
 
 local entities = {
-	["bob-distractor-mine"] = { variant = "distractor" },
-	["bob-poison-mine"] = { variant = "poison" },
-	["bob-slowdown-mine"] = { variant = "slowdown" },
+	["bob-distractor-mine"] = {
+		variant = "distractor",
+		payload = { name = "distractor", type_name = "combat-robot" },
+	},
+	["bob-poison-mine"] = {
+		variant = "poison",
+		payload = { name = "poison-capsule", type_name = "capsule" },
+	},
+	["bob-slowdown-mine"] = {
+		variant = "slowdown",
+		payload = { name = "slowdown-capsule", type_name = "capsule" },
+	},
 }
 
 local TYPE = "land-mine"
@@ -35,7 +47,8 @@ for name, options in pairs(entities) do
 		tier = 0,
 		name = entity.name,
 		type_name = entity.type,
-		icon_data = Mine.get_icon({ variant = options.variant }),
+		composition = Mine.get_icon_composition({ variant = options.variant })
+			:add_overlay(options.payload, _sprite_utils.defines.icon_transforms.corners.northwest),
 		options = {
 			infer_explosion = false,
 			infer_corpse = false,
