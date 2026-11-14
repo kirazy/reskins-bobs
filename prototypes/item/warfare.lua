@@ -17,6 +17,7 @@ local _assets = {
 	sprites = require("__reskins-assets-api__.api.sprites"),
 }
 local _framework = { tiers = require("__reskins-framework__.api.tiers") }
+local _sprite_utils = { defines = require("__reskins-sprite-utils__.defines") }
 
 local Armor = require("__reskins-assets-api__.assets.bobs.items.armor")
 local ArtilleryShells = require("__reskins-assets-api__.assets.bobs.items.artillery-shells")
@@ -51,6 +52,14 @@ end
 ---@return TieredIconDefinition
 local function lit(composition, light_name, tint)
 	return { composition = composition:add_light(_assets.sprites.get_sprite_light_layer(light_name, tint)) }
+end
+
+---Gets the given artillery shell `composition` with the given `payload` in its upper-left quadrant.
+---@param composition IconComposition The icon of the artillery shell.
+---@param payload IconCompositionContent The icon of what the shell delivers.
+---@return IconComposition
+local function artillery_shell(composition, payload)
+	return composition:add_overlay(payload, _sprite_utils.defines.icon_transforms.corners.northwest)
 end
 
 ---Gets the definition of the combat robot tool in the tint of the tier given by `options`, with the tier label of that
@@ -257,14 +266,37 @@ local ammo = {
 
 	-- Artillery shells
 	["bob-atomic-artillery-shell"] = lit(
-		ArtilleryShells.get_atomic_artillery_shell_icon_composition(),
+		artillery_shell(
+			ArtilleryShells.get_atomic_artillery_shell_icon_composition(),
+			{ name = "atomic-bomb", type_name = "ammo" }
+		),
 		light.atomic_artillery_shell,
 		uranium_tint
 	),
-	["bob-distractor-artillery-shell"] = icon(ArtilleryShells.get_distractor_artillery_shell_icon_composition()),
-	["bob-explosive-artillery-shell"] = icon(ArtilleryShells.get_explosive_artillery_shell_icon_composition()),
-	["bob-fire-artillery-shell"] = icon(ArtilleryShells.get_fire_artillery_shell_icon_composition()),
-	["bob-poison-artillery-shell"] = icon(ArtilleryShells.get_poison_artillery_shell_icon_composition()),
+	["bob-distractor-artillery-shell"] = icon(
+		artillery_shell(
+			ArtilleryShells.get_distractor_artillery_shell_icon_composition(),
+			{ name = "distractor", type_name = "combat-robot" }
+		)
+	),
+	["bob-explosive-artillery-shell"] = icon(
+		artillery_shell(
+			ArtilleryShells.get_explosive_artillery_shell_icon_composition(),
+			{ name = "grenade", type_name = "capsule" }
+		)
+	),
+	["bob-fire-artillery-shell"] = icon(
+		artillery_shell(
+			ArtilleryShells.get_fire_artillery_shell_icon_composition(),
+			Capsules.get_fire_capsule_icon_composition()
+		)
+	),
+	["bob-poison-artillery-shell"] = icon(
+		artillery_shell(
+			ArtilleryShells.get_poison_artillery_shell_icon_composition(),
+			{ name = "poison-capsule", type_name = "capsule" }
+		)
+	),
 
 	-- Cannon shells
 	["bob-scatter-cannon-shell"] = icon(Icons.get_scatter_cannon_shell_icon_composition()),
