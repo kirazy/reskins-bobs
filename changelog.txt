@@ -1,6 +1,6 @@
 ---------------------------------------------------------------------------------------------------
 Version: 2.5.1
-Date: ????
+Date: 2026-11-15
   Features:
     - Labs 1 and 2 are now marked with tier labels, and the burner lab is darker
   Changes:
