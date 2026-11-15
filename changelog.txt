@@ -2,7 +2,12 @@
 Version: 2.5.1
 Date: ????
   Features:
-    - Labs 1 and 2 are now marked with tier labels
+    - Labs 1 and 2 are now marked with tier labels, and the burner lab is darker
+  Changes:
+    - Greenhouse wood recipes now show the ingredient in the upper corner, consistent with other recipes throughout
+    - Artillery shells and mines now show the ingredient, in addition to their coloring, to more clearly distinguish each item from its peers
+  Locale:
+    - Updated localizations with the latest translations from Crowdin
 ---------------------------------------------------------------------------------------------------
 Version: 2.5.0
 Date: 2026-11-09
