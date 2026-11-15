@@ -10,7 +10,7 @@
 		"base",
 		"reskins-library >= 2.5.0",
 		"reskins-framework >= 0.2.1",
-		"reskins-assets-api >= 0.2.1",
+		"reskins-assets-api >= 0.2.3",
 		"reskins-assets-assorted",
 		"reskins-assets-base",
 		"reskins-assets-bobs",
