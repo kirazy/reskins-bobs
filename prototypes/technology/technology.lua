@@ -21,6 +21,13 @@ local _assets = {
 local IconComposition = require("__reskins-sprite-utils__.icon-composition")
 
 local Icons = require("__reskins-assets-api__.assets.bobs.technologies.icons")
+local Lab = require("__reskins-assets-api__.assets.base.technologies.lab")
+
+---@param tier PrototypeTierValue
+---@return Color
+local function tier_tint(tier)
+	return _framework.tiers.get_tint(_framework.tiers.get_tier(tier))
+end
 
 ---@type table<string, TieredIconDefinition>
 local definitions = {
@@ -28,9 +35,15 @@ local definitions = {
 	-- ["electricity"] = {}, -- inserter/miner/radar/pole/fluid burner gen
 
 	-- Labs
-	["bob-lab"] = { composition = Icons.get_lab_icon_composition() }, -- lab 1
-	["bob-advanced-research"] = { composition = Icons.get_advanced_research_icon_composition() }, -- lab 2
-	["bob-alien-research"] = { composition = Icons.get_alien_research_icon_composition() },
+	["bob-lab"] = {
+		composition = Lab.get_icon_composition({ tint = tier_tint({ tier = 1 }) }),
+	},
+	["bob-advanced-research"] = {
+		composition = Lab.get_icon_composition({ tint = tier_tint({ tier = 2, prog_tier = 3 }) }),
+	},
+	["bob-alien-research"] = {
+		composition = Icons.get_alien_research_icon_composition(),
+	},
 
 	-- TECHNOLOGY EFFECTS
 	["bob-infinite-worker-robots-storage-4"] = {
@@ -82,7 +95,7 @@ local technology_infer_icon_list = {
 }
 
 for _, tech in pairs(technology_infer_icon_list) do
-	if data.raw.technology[tech] then
+	if data.raw.technology[tech] and data.raw.technology[tech].effects and data.raw.technology[tech].effects[1] then
 		data.raw.technology[tech].effects[1].infer_icon = false
 	end
 end
