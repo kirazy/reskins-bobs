@@ -17,7 +17,7 @@ local Icons = require("__reskins-assets-api__.assets.bobs.technologies.icons")
 ---@type table<string, TieredIconDefinition>
 local definitions = {
 	["bob-fertiliser"] = { composition = Icons.get_fertiliser_icon_composition() },
-	["bob-greenhouse"] = { composition = Icons.get_greenhouse_icon_composition() }, -- greenhouse, recipies
+	["bob-greenhouse"] = { composition = Icons.get_tinted_greenhouse_icon_composition() }, -- greenhouse, recipies
 }
 
 _framework.tiers.assign_icons_with_tier_labels("technology", definitions)
